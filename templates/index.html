@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h2>Pacientes Programados</h2>
+    <a href="/agendar" class="btn btn-primary">Nueva Cita</a>
+</div>
+<div class="row">
+    {% for p in pacientes %}
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">🐾 {{ p.mascota }}</h5>
+                <p class="card-text">
+                    <strong>Dueño:</strong> {{ p.propietario }}<br>
+                    <strong>Especie:</strong> {{ p.especie }}<br>
+                    <strong>Fecha:</strong> {{ p.fecha }}
+                </p>
+                <div class="btn-group">
+                    <a href="/{{ p.id }}/editar" class="btn btn-sm btn-outline-secondary">Editar</a>
+                    <form action="/{{ p.id }}/eliminar" method="POST" style="display:inline;">
+                        <button class="btn btn-sm btn-outline-danger">Cancelar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow mx-auto" style="max-width: 500px;">
+    <div class="card-body">
+        <h3 class="text-center">Editar Cita</h3>
+        <form method="POST">
+            <div class="mb-3"><label>Mascota</label><input type="text" name="mascota" class="form-control" value="{{ paciente.mascota }}" required></div>
+            <div class="mb-3"><label>Dueño</label><input type="text" name="propietario" class="form-control" value="{{ paciente.propietario }}" required></div>
+            <div class="mb-3"><label>Especie</label><input type="text" name="especie" class="form-control" value="{{ paciente.especie }}"></div>
+            <div class="mb-3"><label>Fecha</label><input type="text" name="fecha" class="form-control" value="{{ paciente.fecha }}" required></div>
+            <button type="submit" class="btn btn-warning w-100">Actualizar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

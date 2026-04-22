@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header text-center" style="background-color: #ff69b4 !important; color: white !important;">
+                <h3 class="mb-0">Registrar Cita</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Mascota</label>
+                        <input type="text" name="mascota" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Dueño</label>
+                        <input type="text" name="propietario" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Especie</label>
+                        <input type="text" name="especie" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Fecha</label>
+                        <input type="date" name="fecha" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn w-100 btn-lg" style="background-color: #ff69b4 !important; color: white !important; border: none;">
+                        Guardar Cita
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
